@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر BYS - شحن GTA Online</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="steps.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Order Modal -->
+    <div id="order-modal" class="modal" style="display:block;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>إتمام الطلب</h2>
+            <div class="order-info">
+                <p>الباقة المختارة: <span id="selected-package">باقة الملياردير</span></p>
+                <p>السعر: <span id="selected-price">650</span> جنيه</p>
+            </div>
+
+            <!-- Step 1: Payment Method Selection -->
+            <div id="step1" class="order-step active">
+                <div class="step-header">
+                    <span class="step-number">1</span>
+                    <h3>اختر طريقة الدفع</h3>
+                </div>
+                <div class="payment-note" style="margin-bottom:20px; padding:15px; background-color: rgba(240, 196, 25, 0.1); border-radius:8px; font-size:16px; color:#333;">
+                    <p><strong>ملاحظات هامة:</strong></p>
+                    <ul style="margin-top:10px; margin-right:20px;">
+                        <li>العملة: الجنيه المصري فقط (EGP)</li>
+                        <li>لا بطاقات دولية</li>
+                        <li>لا دفع بالدولار</li>
+                        <li>المتجر موجه للسوق المصري فقط</li>
+                    </ul>
+                </div>
+
+                <div class="payment-options">
+                    <div class="form-group">
+                        <label for="payment-method">Payment Method (Select):</label>
+                        <select id="payment-method" name="payment" required>
+                            <option value="" disabled selected>اختر طريقة الدفع</option>
+                            <option value="vodafone-cash">Vodafone Cash</option>
+                            <option value="etisalat-cash">Etisalat Cash</option>
+                            <option value="orange-cash">Orange Cash</option>
+                            <option value="we-cash">WE Cash</option>
+                            <option value="instapay">InstaPay</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="button" id="next-to-step2" class="btn next-step" disabled>التالي</button>
+            </div>
+
+            <!-- Step 2: Payment Details -->
+            <div id="step2" class="order-step">
+                <div class="step-header">
+                    <span class="step-number">2</span>
+                    <h3>تفاصيل الدفع</h3>
+                </div>
+
+                <!-- Wallet Payment Details -->
+                <div id="wallet-details" class="payment-details-section">
+                    <div class="payment-details">
+                        <p>يرجى إرسال المبلغ مع حفظ صورة إثبات التحويل</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="wallet-number">رقم المحفظة</label>
+                        <input type="text" id="wallet-number" placeholder="أدخل رقم المحفظة" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transaction-id">Transaction Number (Text - Required):</label>
+                        <input type="text" id="transaction-id" placeholder="رقم العملية / رقم التحويل" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Proof (Upload - Required):</label>
+                        <div class="file-upload">
+                            <input type="file" id="payment-proof-input" accept="image/*" data-file-name="payment-proof-name" required>
+                            <label for="payment-proof-input" class="file-upload-label">اختر صورة إثبات الدفع</label>
+                            <div id="payment-proof-name" class="file-name">لم يتم اختيار ملف</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- InstaPay Payment Details -->
+                <div id="instapay-details" class="payment-details-section" style="display:none;">
+                    <div class="payment-details">
+                        <p>يرجى إرسال المبلغ مع حفظ صورة إثبات التحويل</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="instapay-username">اسم المستخدم</label>
+                        <input type="text" id="instapay-username" placeholder="أدخل اسم المستخدم" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="transaction-id">Transaction Number (Text - Required):</label>
+                        <input type="text" id="transaction-id" placeholder="رقم العملية / رقم التحويل" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Payment Screenshot (Upload - Required):</label>
+                        <div class="file-upload">
+                            <input type="file" id="payment-proof-input" accept="image/*" data-file-name="payment-proof-name" required>
+                            <label for="payment-proof-input" class="file-upload-label">اختر صورة إثبات الدفع</label>
+                            <div id="payment-proof-name" class="file-name">لم يتم اختيار ملف</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="step-buttons">
+                    <button type="button" id="back-to-step1" class="btn back-step">السابق</button>
+                    <button type="button" id="next-to-step3" class="btn next-step" disabled>التالي</button>
+                </div>
+            </div>
+
+            <!-- Step 3: PlayStation Account Details -->
+            <div id="step3" class="order-step">
+                <div class="step-header">
+                    <span class="step-number">3</span>
+                    <h3>بيانات حساب PlayStation</h3>
+                </div>
+
+                <div class="account-details">
+                    <div class="form-group">
+                        <label for="psn-email">PlayStation Email (Text - Required):</label>
+                        <input type="email" id="psn-email" placeholder="example@domain.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="psn-password">PlayStation Password (Password - Required):</label>
+                        <input type="password" id="psn-password" placeholder="أدخل كلمة المرور" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>PlayStation Security Screenshot (Upload - Required):</label>
+                        <div class="file-upload">
+                            <input type="file" id="security-image-input" accept="image/*" data-file-name="security-image-name" required>
+                            <label for="security-image-input" class="file-upload-label">اختر صورة إعدادات الأمان</label>
+                            <div id="security-image-name" class="file-name">لم يتم اختيار ملف</div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="game-version">Game Version (Select):</label>
+                        <select id="game-version" required>
+                            <option value="" disabled selected>اختر نسخة اللعبة</option>
+                            <option value="ps4">PlayStation 4</option>
+                            <option value="ps5-standard">PlayStation 5 - النسخة العادية</option>
+                            <option value="ps5-enhanced">PlayStation 5 - Expanded & Enhanced</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="step-buttons">
+                    <button type="button" id="back-to-step2" class="btn back-step">السابق</button>
+                    <button type="button" id="submit-order" class="btn submit-order">إرسال الطلب</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Order Confirmation -->
+            <div id="step4" class="order-step">
+                <div class="step-header">
+                    <span class="step-number">4</span>
+                    <h3>تأكيد الطلب</h3>
+                </div>
+
+                <div class="order-confirmation">
+                    <div class="confirmation-details">
+                        <p>تم استلام طلبك بنجاح!</p>
+                        <p>سيتم مراجعة الدفع والبيانات المقدمة.</p>
+                        <p>سيتم تنفيذ الطلب في أقرب وقت ممكن.</p>
+                    </div>
+
+                    <div class="order-status" style="margin-top:20px; padding:15px; background-color: rgba(0, 55, 145, 0.1); border-radius:8px; font-size:16px; color:#333;">
+                        <p><strong>حالة الطلب:</strong> <span id="status-text">Pending / Awaiting Review</span></p>
+                        <p>التنفيذ يتم يدويًا بعد مراجعة التحويل.</p>
+                    </div>
+
+                    <div class="chat-support" style="margin-top:20px; padding:15px; background-color: rgba(240, 196, 25, 0.1); border-radius:8px; font-size:16px; color:#333;">
+                        <p><strong>الدعم الفوري:</strong></p>
+                        <p>يمكنك التحدث مباشرة مع فريق الدعم عبر نافذة الدردشة.</p>
+                        <button type="button" id="open-chat" class="btn">فتح الدردشة</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="steps.js"></script>
+</body>
+</html>

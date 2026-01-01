@@ -1,0 +1,146 @@
+/* Checkout Flow Styles */
+.order-step {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.order-step.active {
+    display: block;
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    background: linear-gradient(to right, rgba(0, 55, 145, 0.1), rgba(240, 196, 25, 0.1));
+    padding: 15px 20px;
+    border-radius: 10px;
+    border-right: 4px solid #f0c419;
+}
+
+.step-number {
+    background: linear-gradient(135deg, #003791, #f0c419);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    margin-left: 15px;
+    flex-shrink: 0;
+}
+
+.step-header h3 {
+    font-size: 22px;
+    color: #003791;
+    margin: 0;
+}
+
+.step-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+}
+
+.next-step, .back-step, .confirm-payment {
+    padding: 12px 25px;
+    font-size: 18px;
+}
+
+.next-step, .confirm-payment {
+    background: linear-gradient(to right, #003791, #f0c419);
+    color: white;
+}
+
+.next-step:disabled, .confirm-payment:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.back-step {
+    background: #f0f0f0;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.payment-details-section {
+    margin-bottom: 20px;
+}
+
+.payment-instructions {
+    background-color: rgba(0, 55, 145, 0.05);
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.payment-instructions h4 {
+    color: #003791;
+    margin-bottom: 10px;
+}
+
+.payment-instructions ol {
+    margin-right: 20px;
+    margin-top: 10px;
+}
+
+.payment-instructions li {
+    margin-bottom: 8px;
+}
+
+.payment-success {
+    text-align: center;
+    padding: 20px;
+}
+
+.success-icon {
+    background-color: #4CAF50;
+    color: white;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 20px;
+}
+
+.payment-success h2 {
+    color: #4CAF50;
+    margin-bottom: 15px;
+}
+
+.order-confirmation {
+    text-align: center;
+    padding: 20px;
+}
+
+.confirmation-details p {
+    margin-bottom: 10px;
+}
+
+.order-status {
+    background-color: rgba(0, 55, 145, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.chat-support {
+    background-color: rgba(240, 196, 25, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.chat-support p {
+    margin-bottom: 15px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

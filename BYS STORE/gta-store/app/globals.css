@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+  --background-start-rgb: 214, 219, 220;
+  --background-end-rgb: 255, 255, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 0, 0, 0;
+    --background-end-rgb: 0, 0, 0;
+  }
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(var(--background-end-rgb))
+    )
+    rgb(var(--background-start-rgb));
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* Custom styles for GTA Store */
+.gta-container {
+  @apply max-w-4xl mx-auto p-4;
+}
+
+.gta-card {
+  @apply bg-white rounded-lg shadow-lg p-6 mb-6;
+}
+
+.gta-button {
+  @apply bg-gta-blue hover:bg-blue-700 text-white font-bold py-2 px-4 rounded transition duration-300;
+}
+
+.gta-button-secondary {
+  @apply bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold py-2 px-4 rounded transition duration-300;
+}
+
+.gta-button-gold {
+  @apply bg-gta-gold hover:bg-yellow-500 text-gray-900 font-bold py-2 px-4 rounded transition duration-300;
+}
+
+.payment-method {
+  @apply border-2 border-gray-200 rounded-lg p-4 cursor-pointer transition duration-300 hover:border-gta-blue;
+}
+
+.payment-method.selected {
+  @apply border-gta-blue bg-blue-50;
+}
+
+.step-indicator {
+  @apply flex items-center justify-between mb-8;
+}
+
+.step {
+  @apply flex flex-col items-center;
+}
+
+.step-number {
+  @apply w-10 h-10 rounded-full flex items-center justify-center font-bold mb-2;
+}
+
+.step.active .step-number {
+  @apply bg-gta-blue text-white;
+}
+
+.step.completed .step-number {
+  @apply bg-green-500 text-white;
+}
+
+.step.inactive .step-number {
+  @apply bg-gray-300 text-gray-600;
+}
+
+.step-label {
+  @apply text-sm text-center;
+}
+
+.step.active .step-label {
+  @apply text-gta-blue font-bold;
+}
+
+.step.completed .step-label {
+  @apply text-green-600 font-bold;
+}
+
+.step.inactive .step-label {
+  @apply text-gray-500;
+}
+
+.form-input {
+  @apply w-full p-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gta-blue;
+}
+
+.form-label {
+  @apply block text-gray-700 font-bold mb-2;
+}
